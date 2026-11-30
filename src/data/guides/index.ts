@@ -86,3 +86,25 @@ export const guideSlugPairs: Record<string, { es: string; en: string }> = Object
     [pair.en, pair],
   ])
 );
+
+/** La guía con más visitas y búsquedas en la posición 11–20 ("agencias de diseño web"). */
+export const HUB_GUIDE_ID = 'mejores-agencias-mexico';
+
+/**
+ * Enlaces de vuelta de una landing (ciudad o sector) a sus guías: las que ya la
+ * listan en `relatedLandings`/`relatedSectors`. Antes el enlace iba en un solo
+ * sentido (guía → landing) y las guías solo recibían autoridad desde Servicios.
+ * Con `hub`, la guía principal va primero aunque no liste esa landing.
+ */
+export function guideLinksFor(
+  id: string,
+  kind: 'landing' | 'sector',
+  lang: Lang,
+  hub = false,
+): { label: string; href: string }[] {
+  const related = GUIDES.filter((g) => (kind === 'landing' ? g.relatedLandings : g.relatedSectors).includes(id));
+  const hubGuide = hub ? GUIDES.find((g) => g.id === HUB_GUIDE_ID) : undefined;
+  const list = hubGuide ? [hubGuide, ...related.filter((g) => g.id !== HUB_GUIDE_ID)] : related;
+  // ponytail: tope de 3 para no repetir el mismo bloque de enlaces en todas las landings
+  return list.slice(0, 3).map((g) => ({ label: g.copy[lang].linkLabel, href: guidePath(g, lang) }));
+}

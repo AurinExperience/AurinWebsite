@@ -84,8 +84,11 @@ const toW3C = (date: Date) => date.toISOString().replace(/\.\d{3}Z$/, '+00:00');
 // Stable deploy-time value for static pages. Evaluated once per cold start
 // (≈ deploy time) rather than per request, so lastmod isn't "always now"
 // (which search engines distrust as a spam signal).
-// ponytail: cold-start time; wire to build/commit date if per-page precision matters.
-const BUILD_DATE = toW3C(new Date());
+// Fecha del build (vite define en astro.config). Con la hora del arranque en frío,
+// cada función nueva le decía a Google que las ~300 páginas habían cambiado.
+// ponytail: una fecha para todo el sitio; por página si hace falta más precisión.
+declare const __BUILD_DATE__: string;
+const BUILD_DATE = toW3C(new Date(__BUILD_DATE__));
 
 // Escape the 5 XML entities so a stray "&" in a slug can't break the whole feed.
 const escapeXml = (value: string) =>

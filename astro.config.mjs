@@ -10,13 +10,18 @@ export default defineConfig({
    * ISR: una sola copia global de cada página. El caché del CDN (s-maxage del
    * middleware) es por región y con tantas landings de poco tráfico acertaba ~6%:
    * casi cada visita o bot pagaba el SSR. Con ISR la página se genera una vez y
-   * todas las regiones la leen de ahí. Expira igual que antes (1 día) y la etiqueta
-   * CMS_CACHE_TAG del middleware la borra al guardar en Payload.
+   * todas las regiones la leen de ahí. La etiqueta CMS_CACHE_TAG del middleware la
+   * borra al guardar en Payload, y cada deploy empieza con caché nueva.
+   * Expira a los 7 días, no a 1: cada página pesa ~25 Write Units (8 KB c/u, por el
+   * CSS inline) y con ~650 URLs rastreadas a diario el ISR gastaba ~5 mil Write
+   * Units al día, casi el límite de Hobby. El contenido solo cambia con deploy o
+   * Payload; lo único que espera la expiración es lo programado con `publishAt`
+   * (enlaces entre landings y sitemap), que tarda hasta 7 días en aparecer.
    * Fuera: endpoints (/api, POST, formularios) y el preview del admin (borradores, no-store).
    */
   adapter: vercel({
     isr: {
-      expiration: 86400,
+      expiration: 604800,
       exclude: [/^\/(en\/)?(api|preview)(\/|$)/],
     },
   }),
@@ -39,6 +44,8 @@ export default defineConfig({
     inlineStylesheets: 'always',
   },
   vite: {
+    // Fecha del build para el lastmod del sitemap (antes era la del arranque en frío).
+    define: { __BUILD_DATE__: JSON.stringify(new Date().toISOString()) },
     build: {
       assetsInlineLimit: 4096,
     },

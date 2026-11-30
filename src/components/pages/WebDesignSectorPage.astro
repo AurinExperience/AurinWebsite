@@ -17,6 +17,7 @@ import type {
 import type { Sector } from "@/data/sectors";
 import { sectorPath, sectorService, siblingSectors } from "@/data/sectors";
 import { SITE } from "@/config/site";
+import { guideLinksFor } from "@/data/guides";
 import { faqSchema } from "@/lib/seo";
 import { getLangFromUrl } from "@/i18n";
 import {
@@ -134,7 +135,7 @@ const breadcrumbSchema: BreadcrumbListStructuredData = {
     <ServicesIncluded services={copy.services} />
     <ProcessSteps process={copy.process} />
     <SocialProof socialProof={copy.socialProof} proof={sector.proof} />
-    <FaqSection faq={copy.faq} />
+    <FaqSection faq={copy.faq} links={guideLinksFor(sector.id, "sector", lang, !isUS)} />
     <LeadForm
       source={`sector-diseno-web-${sector.id}`}
       subject={`Sector ${copy.breadcrumb}`}
