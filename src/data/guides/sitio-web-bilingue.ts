@@ -17,7 +17,7 @@ export const sitioWebBilingue: Guide = {
   },
   published: '2026-08-18',
   updated: '2026-08-18',
-  relatedLandings: ['queretaro', 'quintana-roo', 'baja-california'],
+  relatedLandings: ['queretaro', 'quintana-roo', 'baja-california', 'baja-california-sur'],
   relatedSectors: ['hoteles', 'inmobiliarias', 'agencias-viajes', 'us-luxury-real-estate'],
   copy: {
     es: {

@@ -20,6 +20,7 @@ import type {
 } from "@/types/seo";
 import type { Landing } from "@/data/landings";
 import { landingPath } from "@/data/landings";
+import { guideLinksFor } from "@/data/guides";
 import { SITE } from "@/config/site";
 import { faqSchema } from "@/lib/seo";
 import { getLangFromUrl } from "@/i18n";
@@ -164,7 +165,7 @@ const breadcrumbSchema: BreadcrumbListStructuredData = {
     <ServicesIncluded services={copy.services} />
     <ProcessSteps process={copy.process} />
     <SocialProof socialProof={copy.socialProof} proof={landing.proof} />
-    <FaqSection faq={copy.faq} />
+    <FaqSection faq={copy.faq} links={guideLinksFor(landing.id, "landing", currentLang, !isUS)} />
     <LeadForm
       source={`landing-diseno-web-${landing.id}`}
       subject={`Landing ${copy.breadcrumb}`}

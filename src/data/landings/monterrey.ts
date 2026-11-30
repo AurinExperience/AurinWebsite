@@ -28,7 +28,7 @@ export const monterrey: Landing = {
   copy: {
     es: {
       seo: {
-        title: 'Diseño Web y UX/UI en Monterrey | Aurin',
+        title: 'Diseño Web, Landing Pages y UX/UI en Monterrey | Aurin',
         description:
           'Agencia de diseño web y UX/UI en Monterrey. Sitios web y landing pages a medida que convierten visitantes en clientes. Cotiza sin costo.',
         keywords:

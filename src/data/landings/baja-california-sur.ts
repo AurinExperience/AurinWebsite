@@ -25,18 +25,18 @@ export const bajaCaliforniaSur: Landing = {
   copy: {
     es: {
       seo: {
-        title: 'Diseño Web en Los Cabos y Baja California Sur | Aurin',
+        title: 'Diseño Web en Los Cabos, Cabo San Lucas y San José | Aurin',
         description:
-          'Diseño web bilingüe y branding en Los Cabos, La Paz y Todos Santos para villas, rentas vacacionales, restaurantes, bienes raíces y wellness.',
+          'Diseño web bilingüe en Cabo San Lucas, San José del Cabo, La Paz y Todos Santos (BCS) para villas, rentas vacacionales, restaurantes y bienes raíces.',
         keywords:
-          'diseño web Los Cabos, diseño web Baja California Sur, páginas web Cabo San Lucas, diseño web La Paz, sitio bilingüe villas, página web bienes raíces Los Cabos',
+          'diseño web Los Cabos, diseño web Cabo San Lucas, diseño web San José del Cabo, diseño web Baja California Sur, páginas web Cabo San Lucas, diseño web La Paz, sitio bilingüe villas, página web bienes raíces Los Cabos',
       },
       hero: {
         subtitle: 'Diseño web bilingüe en Baja California Sur',
         titleLead: 'Diseño Web en',
         titleAccent: 'Los Cabos',
         description:
-          'Tu huésped o tu comprador llega de Estados Unidos o Canadá y compara tu sitio con los mejores del mundo. Diseñamos sitios bilingües para villas, restaurantes, bienes raíces y experiencias en Los Cabos, La Paz y Todos Santos que se ven al nivel de lo que ofrecen.',
+          'Tu huésped o tu comprador llega de Estados Unidos o Canadá y compara tu sitio con los mejores del mundo. Diseñamos sitios bilingües para villas, restaurantes, bienes raíces y experiencias en Cabo San Lucas, San José del Cabo, La Paz y Todos Santos que se ven al nivel de lo que ofrecen.',
         cta: 'Cotiza tu proyecto',
         ctaSecondary: 'Ver cómo trabajamos',
         stats: c.stats,

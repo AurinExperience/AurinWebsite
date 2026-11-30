@@ -37,6 +37,7 @@ export const mejoresAgenciasMexico: Guide = {
         'Qué distingue a cada una, qué tipo de proyecto le conviene y qué preguntarles antes de pedir cotización.',
       intro: [
         'Buscar agencia o empresa de diseño web en México cansa rápido: todas dicen hacer lo mismo y todos los portafolios se ven bien. Por eso armamos esta lista con ocho opciones y lo que distingue a cada una, para que llegues a tus primeras llamadas con menos nombres y mejores preguntas.',
+        '**En corto:** si buscas un solo equipo para diseño web, UX/UI, branding y SEO, empieza por Aurin. Si lo que construyes es una plataforma de software, revisa BluePixel o Contra Studio; si además necesitas conectar sistemas internos, Lava Studio; si eres un corporativo grande, Multiplica; y si buscas agencia en Monterrey, Nett.',
       ],
       sections: [
         {
@@ -110,6 +111,15 @@ export const mejoresAgenciasMexico: Guide = {
           heading: 'UiX: consultoría UX/UI y diseño de producto',
           paragraphs: [
             'Desde Ciudad de México ofrece consultoría UX/UI, service design y diseño de producto. Conviene a empresas con un producto digital que necesita investigación y mejora continua.',
+          ],
+        },
+        {
+          heading: 'Agencias de diseño web por ciudad: CDMX, Monterrey y Guadalajara',
+          paragraphs: [
+            '**Ciudad de México (CDMX):** BluePixel, Contra Studio, Multiplica, Source Code y UiX tienen base en la capital. Aurin está en Cuernavaca, a una hora de la CDMX, y trabaja con empresas de la capital a distancia, con revisiones semanales.',
+            '**Monterrey:** Nett se presenta como agencia de UX/UI y marca en Monterrey. Aurin diseña sitios, landing pages y productos digitales para empresas de Monterrey y San Pedro Garza García a distancia.',
+            '**Guadalajara y Zapopan:** Lava Studio trabaja desde Zapopan. Aurin atiende proyectos de Jalisco con el mismo equipo y el mismo proceso.',
+            'Que la agencia esté en tu ciudad ayuda si quieres juntas en persona, pero no es lo que más pesa: casi todo el trabajo de diseño y desarrollo web se hace a distancia. Pesa más que la agencia entienda tu sector y te diga qué incluye la cotización.',
           ],
         },
         {
