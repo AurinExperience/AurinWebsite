@@ -1,6 +1,10 @@
 .section {
   width: 100%;
-  background-color: var(--color-black-a);
+  /* Sección blanca, como las preguntas frecuentes: en negro se fundía con el formulario de arriba */
+  --accent-color: var(--color-black-a);
+  --color-text: var(--color-black-a);
+  --color-text-muted: rgba(10, 10, 10, 0.6);
+  background-color: var(--color-white);
   position: relative;
   overflow: hidden;
 }
@@ -10,7 +14,7 @@
   width: 100%;
   max-width: var(--maxWidth);
   margin: 0 auto;
-  padding-block: clamp(3rem, 6vh, 6rem);
+  padding-block: var(--section-padding-y, clamp(4rem, 8vh, 6rem));
   padding-inline: var(--section-padding-x);
   display: flex;
   flex-direction: column;
@@ -19,10 +23,12 @@
   z-index: 2;
 }
 
+/* Título a la izquierda y frase a la derecha, como el resto de las secciones */
 .header {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-2);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--spacing-3) clamp(var(--spacing-10), 6vw, var(--spacing-20));
+  align-items: center;
 }
 
 .heading {
@@ -37,7 +43,7 @@
 }
 
 .description {
-  color: var(--color-text);
+  color: var(--color-text-muted);
   font-family: var(--font-body);
   font-size: var(--font-size-base);
   font-weight: var(--font-weight-light);
@@ -45,59 +51,80 @@
   margin: 0;
 }
 
-.summary {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--spacing-3);
-  color: var(--color-yellow);
-  font-family: var(--font-body);
-  font-size: var(--font-size-base);
-  font-weight: var(--font-weight-semibold);
-  cursor: pointer;
-  list-style: none;
-}
-
-.summary::-webkit-details-marker {
-  display: none;
-}
-
-.summary::after {
-  content: '↓';
-  transition: transform var(--transition-fast);
-}
-
-.more[open] .summary::after {
-  transform: rotate(180deg);
-}
-
 .list {
   list-style: none;
-  margin: var(--spacing-6) 0 0 0;
+  margin: 0;
   padding: 0;
-  /* Directorio compacto: con decenas de sectores, tarjetas por enlace hacían de
-     esta sección la más larga de la landing. Columnas de texto ocupan una fracción. */
-  columns: 4 220px;
-  column-gap: var(--spacing-8);
-}
-
-.list li {
-  break-inside: avoid;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--spacing-3);
 }
 
 .link {
-  display: block;
-  padding-block: var(--spacing-3);
-  color: var(--color-text-muted);
+  display: flex;
+  align-items: flex-start; /* textos alineados arriba aunque los cuadros de la fila midan distinto */
+  justify-content: space-between;
+  gap: var(--spacing-3);
+  height: 100%;
+  box-sizing: border-box;
+  padding: var(--spacing-5);
+  border: 1px solid rgba(10, 10, 10, 0.1);
+  border-radius: var(--radius-md);
+  background: rgba(10, 10, 10, 0.02);
+  color: rgba(10, 10, 10, 0.85);
   font-family: var(--font-body);
   font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-light);
   line-height: 1.35;
   text-decoration: none;
-  transition: color var(--transition-fast);
+  transition: border-color var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.linkText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.linkPrefix {
+  color: rgba(10, 10, 10, 0.55);
+  font-size: 12px;
+}
+
+.linkName {
+  color: var(--color-black-a);
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.25;
+}
+
+.arrow {
+  align-self: flex-start;
+  color: rgba(10, 10, 10, 0.4);
+  transition: color var(--transition-fast), transform var(--transition-fast);
 }
 
 .link:hover,
 .link:focus-visible {
-  color: var(--color-yellow);
+  border-color: rgba(10, 10, 10, 0.3);
+  background: rgba(10, 10, 10, 0.04);
+  color: var(--color-black-a);
+}
+
+.link:hover .arrow,
+.link:focus-visible .arrow {
+  color: var(--color-black-a);
+  transform: translate(2px, -2px);
+}
+
+@media (max-width: 992px) {
+  .header { grid-template-columns: 1fr; }
+  .list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* En celular siguen en 2 columnas (en una sola eran 8 cuadros apilados, más de una pantalla) */
+@media (max-width: 480px) {
+  .list { gap: var(--spacing-2); }
+  .link { padding: var(--spacing-4); }
+  .linkName { font-size: var(--font-size-sm); }
 }

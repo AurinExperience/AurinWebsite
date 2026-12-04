@@ -15,7 +15,7 @@ import type {
   BreadcrumbListStructuredData,
 } from "@/types/seo";
 import type { Sector } from "@/data/sectors";
-import { sectorPath, sectorService, siblingSectors } from "@/data/sectors";
+import { sectorPath, sectorPhoto, sectorService, siblingSectors } from "@/data/sectors";
 import { SITE } from "@/config/site";
 import { guideLinksFor } from "@/data/guides";
 import { faqSchema } from "@/lib/seo";
@@ -30,7 +30,6 @@ import {
   NearbyLandings,
 } from "@/blocks/landing-web-design";
 import Layout from "@/layouts/Layout.astro";
-import SliderClients from "@/blocks/home/SliderClients/SliderClients.astro";
 import CtaBanner from "@/components/layout/CtaBanner.astro";
 import Header from "@/components/layout/Header.astro";
 import Footer from "@/components/layout/Footer.astro";
@@ -126,21 +125,21 @@ const breadcrumbSchema: BreadcrumbListStructuredData = {
   showMegaMenu={false}
   showWhatsApp={!(isUS && lang === "en")}
 >
-  <Header minimal />
+  <Header minimal cta={{ text: copy.hero.cta, href: "#cotizar" }} />
   {/* data-fx: activa los efectos de movimiento de los bloques (ver comentario "Efectos" en cada uno) */}
   <main id="main-content">
-    <HeroLanding hero={copy.hero} />
+    <HeroLanding hero={copy.hero} photo={sectorPhoto(sector.id)} />
     {/* Logos de clientes justo después del hero: confianza antes de leer la oferta */}
-    <SliderClients />
-    <ServicesIncluded services={copy.services} />
-    <ProcessSteps process={copy.process} />
+    <ServicesIncluded services={copy.services} cta={copy.hero.cta} />
     <SocialProof socialProof={copy.socialProof} proof={sector.proof} />
+    <ProcessSteps process={copy.process} cta={copy.hero.cta} />
     <FaqSection faq={copy.faq} links={guideLinksFor(sector.id, "sector", lang, !isUS)} />
     <LeadForm
       source={`sector-diseno-web-${sector.id}`}
       subject={`Sector ${copy.breadcrumb}`}
       phoneSample={isUS ? "+1 212 555 0123" : "+52 55 1234 5678"}
       copy={sector.lead?.[lang]}
+      stats={copy.hero.stats}
     />
     <NearbyLandings
       lang={lang}
@@ -149,7 +148,18 @@ const breadcrumbSchema: BreadcrumbListStructuredData = {
         .sort((a, b) => a.name[lang].localeCompare(b.name[lang], lang))
         .map((s) => ({ href: sectorPath(s, lang), label: s.copy[lang].linkLabel }))}
     />
-    <CtaBanner />
+    <CtaBanner href="#cotizar" light />
   </main>
   <Footer minimal hidePhone={isUS} />
 </Layout>
+
+<style>
+  /* Botones más compactos en las landings (como los de aurin.consulting): los de 52 px y texto de 20 px se veían
+     enormes junto a títulos y textos más chicos */
+  main {
+    --btn-height: 46px;
+    --btn-font-size: 16px;
+    /* El mismo aire arriba y abajo en todas las secciones (antes 54, 63 u 81 px según la sección) */
+    --section-padding-y: clamp(4rem, 8vh, 6rem);
+  }
+</style>

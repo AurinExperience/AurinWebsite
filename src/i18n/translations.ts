@@ -384,8 +384,8 @@ export const translations = {
     },
     ctaBanner: {
       home: {
-        text: "Let's bridge the gap and reach new horizons together",
-        buttonText: 'Start your project now'
+        text: "<strong>Have a project in mind?</strong> Tell us what you need and we'll plan it together.",
+        buttonText: 'Get a quote'
       },
       us: {
         text: "Discover what we can create together",
@@ -1202,8 +1202,8 @@ export const translations = {
     },
     ctaBanner: {
       home: {
-        text: 'Acortemos distancias y alcancemos nuevos horizontes juntos',
-        buttonText: 'Empieza ahora'
+        text: '<strong>¿Tienes un proyecto en mente?</strong> Cuéntanos qué necesitas y armamos juntos el plan.',
+        buttonText: 'Cotiza tu proyecto'
       },
       us: {
         text: 'Descubre lo que podemos crear juntos.',

@@ -204,6 +204,10 @@ const breadcrumbSchema: BreadcrumbListStructuredData = {
             <time datetime={guide.updated}>{formattedDate}</time>
           </span>
         </p>
+        {/* El mismo botón del cierre de la guía, también arriba: quien ya decidió no tiene que bajar hasta el final */}
+        <div class={styles.headerCta}>
+          <ButtonIsland href={getLocalizedUrl('/contact', lang)} text={copy.cta.label} />
+        </div>
       </header>
 
       <div class={styles.layout}>

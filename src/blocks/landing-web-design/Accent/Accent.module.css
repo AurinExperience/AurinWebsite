@@ -1,0 +1,8 @@
+/* base.css tiene `h2 span { display: block; font-size: 40px }`: aquí va en línea y del tamaño del título */
+.accent {
+  display: inline;
+  color: var(--accent-color, var(--color-yellow));
+  font-size: inherit;
+  font-weight: var(--font-weight-semibold);
+  line-height: inherit;
+}

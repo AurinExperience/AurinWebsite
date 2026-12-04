@@ -4,6 +4,7 @@
  * Uses native <details>/<summary> so answers stay in the DOM (crawlable) and accessible.
  */
 import { getLangFromUrl, getLocalizedUrl } from '@/i18n';
+import Accent from '../Accent/Accent.astro';
 import styles from './FaqSection.module.css';
 
 /* Forma estructural, no `LandingCopy['faq']`: el bloque también lo usan Home y
@@ -25,24 +26,30 @@ const contactLabel =
   currentLang === 'es'
     ? '¿Tienes otra pregunta? Hablemos →'
     : 'Another question? Let’s talk →';
+const half = Math.ceil(faq.items.length / 2);
 ---
 
 <section class={styles.section} id="faq" aria-labelledby="faq-heading">
   <div class={styles.inner}>
     <aside class={styles.aside}>
-      <h2 class={styles.heading} id="faq-heading">{faq.heading}</h2>
-      <p class={styles.description}>{faq.description}</p>
-      <a class={styles.contactLink} href={getLocalizedUrl('/contact', currentLang)}>
-        {contactLabel}
-      </a>
-      {links.map((link) => (
-        <a class={styles.relatedLink} href={link.href}>{link.label}</a>
-      ))}
+      <h2 class={styles.heading} id="faq-heading"><Accent text={faq.heading} /></h2>
+      <div class={styles.asideText}>
+        <p class={styles.description}>{faq.description}</p>
+        <a class={styles.contactLink} href={getLocalizedUrl('/contact', currentLang)}>
+          {contactLabel}
+        </a>
+        {links.map((link) => (
+          <a class={styles.relatedLink} href={link.href}>{link.label}</a>
+        ))}
+      </div>
     </aside>
 
+    {/* Dos columnas independientes (abrir una pregunta no mueve la otra columna) */}
     <div class={styles.list}>
-      {faq.items.map((item, index) => (
-        <details class={styles.item} open={index === 0}>
+      {[faq.items.slice(0, half), faq.items.slice(half)].map((column, col) => (
+      <div class={styles.column}>
+      {column.map((item, index) => (
+        <details class={styles.item} open={col === 0 && index === 0}>
           <summary class={styles.question}>
             <h3 class={styles.questionText}>{item.question}</h3>
             <svg
@@ -64,6 +71,8 @@ const contactLabel =
             <p class={styles.answerText}>{item.answer}</p>
           </div>
         </details>
+      ))}
+      </div>
       ))}
     </div>
   </div>

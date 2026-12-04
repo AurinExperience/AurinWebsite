@@ -1,6 +1,9 @@
 .slider {
   --logo-scale: 1.3;
   padding: var(--spacing-10) 0;
+}
+
+.marquee {
   overflow: hidden;
   mask-image: linear-gradient(to right, transparent, black 80px, black calc(100% - 80px), transparent);
   -webkit-mask-image: linear-gradient(to right, transparent, black 80px, black calc(100% - 80px), transparent);
@@ -37,4 +40,50 @@
   height: calc(34px * var(--logo-scale, 1));
   background-color: rgba(255, 255, 255, 0.2);
   flex-shrink: 0;
+}
+/* Landings: en el pie del hero, como "Confían en nosotros" de aurin.consulting */
+.compact {
+  --logo-scale: 0.85;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  padding: var(--spacing-6) 0 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.compact .marquee {
+  flex: 1;
+  min-width: 0;
+}
+
+.compact .track {
+  gap: var(--spacing-12);
+}
+
+.compact .sep {
+  display: none;
+}
+
+.label {
+  flex-shrink: 0;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.6);
+  font-family: var(--font-body);
+  font-size: 12px; /* como el de aurin.consulting */
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  .compact {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--spacing-4);
+  }
+}
+
+.compact .logo img {
+  opacity: 0.85;
 }

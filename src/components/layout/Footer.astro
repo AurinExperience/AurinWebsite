@@ -34,9 +34,9 @@ const termsUrl = getLocalizedUrl("/terms", currentLang);
 const guidesLabel = currentLang === "es" ? "Guías" : "Guides";
 ---
 
-<div data-footer-parallax>
-  <footer data-footer-parallax-inner class={styles.stickyFooter}>
-    <div class={styles.stickyContainer}>
+<div>
+  <footer class={styles.stickyFooter}>
+    <div>
       <div class={styles.footerContent}>
         <img loading="lazy"
           src="/logos/footer-glow.svg"
@@ -69,7 +69,7 @@ const guidesLabel = currentLang === "es" ? "Guías" : "Guides";
                 </div>
                 {!hidePhone && (
                   <div class={styles.footerLinkContainer}>
-                    <a href={`tel:${SITE.telephone.replace(/\s/g, "")}`} class={styles.footerLink}>{SITE.telephone}</a>
+                    <a href={`tel:${SITE.telephone.replace(/\s/g, "")}`} class={styles.footerLink} style="white-space: nowrap">{SITE.telephone}</a>
                   </div>
                 )}
               </div>
@@ -147,17 +147,6 @@ const guidesLabel = currentLang === "es" ? "Guías" : "Guides";
 </div>
 
 <script>
-  // GSAP se carga bajo demanda: son 46 KB + ~700 ms de CPU para un parallax que
-  // solo corre en desktop alto. En móvil no se descarga nunca.
-  async function loadParallax() {
-    const [{ default: gsap }, { ScrollTrigger }] = await Promise.all([
-      import("gsap"),
-      import("gsap/ScrollTrigger"),
-    ]);
-    gsap.registerPlugin(ScrollTrigger);
-    return gsap;
-  }
-
   // Aim the glow at the logo so it reads like a light hitting it — vertically aligned
   // with the logo's center, in every resolution. The glow must stay full-width (touching
   // the screen's left edge), so it lives outside the padded container and is placed via JS.
@@ -192,57 +181,6 @@ const guidesLabel = currentLang === "es" ? "Guías" : "Guides";
   function initFooter() {
     positionGlow();
     window.addEventListener("resize", positionGlow, { passive: true });
-
-    // 1. Initialize Parallax Effect (desktop only, and tall enough screens)
-    if (window.innerWidth > 768 && window.innerHeight > 750) {
-      loadParallax().then((gsap) => {
-        document.querySelectorAll("[data-footer-parallax]").forEach((el) => {
-          const inner = el.querySelector("[data-footer-parallax-inner]");
-          if (!inner) return;
-
-          gsap
-            .timeline({
-              scrollTrigger: {
-                trigger: el,
-                start: "clamp(top bottom)",
-                end: "clamp(top top)",
-                scrub: true,
-              },
-            })
-            .from(inner, { yPercent: -20, ease: "linear" });
-        });
-      });
-    }
-
-    // 2. Initialize Intersection Observer for Animations
-    const footerLogo = document.querySelector(".footer-logo") as HTMLElement;
-    const footerColumns = document.querySelectorAll(".footer-column");
-
-    const observerOptions = {
-      threshold: 0.2,
-      rootMargin: "0px 0px -50px 0px",
-    };
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.setAttribute("data-visible", "true");
-          observer.unobserve(entry.target);
-        }
-      });
-    }, observerOptions);
-
-    // Animate logo
-    if (footerLogo) {
-      footerLogo.style.transitionDelay = "0.2s";
-      observer.observe(footerLogo);
-    }
-
-    // Animate columns with staggered delay
-    footerColumns.forEach((column, index) => {
-      (column as HTMLElement).style.transitionDelay = `${0.3 + index * 0.15}s`;
-      observer.observe(column);
-    });
   }
 
   // Initialize on DOM ready

@@ -30,11 +30,12 @@
     opacity: 0.8;
   }
 
+  /* El mismo logo y tamaño que aurin.consulting: el SVG va justo al borde del dibujo, así queda centrado en el
+     header (el anterior tenía aire arriba y se veía bajo) */
   .header-logo {
-    height: 40px;
+    display: block;
+    height: 30px;
     width: auto;
-    object-fit: contain;
-    filter: brightness(0.85);
   }
 
   /* Navigation Section */
@@ -174,7 +175,7 @@
     }
 
     .header-logo {
-      height: 35px;
+      height: 30px;
     }
 
     .nav-section {
@@ -198,7 +199,7 @@
     }
 
     .header-logo {
-      height: 30px;
+      height: 28px;
     }
 
     .menu-text {
@@ -231,7 +232,7 @@
     }
 
     .header-logo {
-      height: 28px;
+      height: 26px;
     }
 
     .menu-text {
@@ -321,3 +322,23 @@
       justify-content: center;
     }
   }
+
+/* Botón de cotizar de las landings: compacto, a la altura del botón de idioma (como "Agendar llamada" de
+   aurin.consulting); el de 52 px de los demás botones se veía enorme en el navbar */
+.cta-button {
+  height: 38px;
+  font-size: var(--font-size-sm);
+}
+
+.cta-button > span:first-child {
+  padding-inline: 14px;
+}
+
+.cta-button > span:last-child {
+  width: 38px;
+}
+
+.cta-button > span:last-child :global(svg) {
+  width: 16px;
+  height: 16px;
+}

@@ -16,7 +16,7 @@ export const usFertilityClinics = defineSector({
   es: {
     seoTitle: 'Diseño Web para Clínicas de Fertilidad en EE. UU.',
     seoDescription:
-      'Sitios para clínicas de fertilidad en Estados Unidos: tratamientos explicados con claridad, médicos, financiamiento y consultas en línea.',
+      'Diseño web para clínicas de fertilidad y FIV en EE. UU.: tratamientos explicados con claridad, equipo médico, financiamiento y consultas en línea.',
     keywords:
       'diseño web clínica de fertilidad Estados Unidos, sitio web FIV, página web reproducción asistida, marketing clínica de fertilidad, diseño web IVF',
     subtitle: 'Diseño web para centros de reproducción asistida',
@@ -29,13 +29,13 @@ export const usFertilityClinics = defineSector({
       {
         title: 'Tratamientos sin jerga',
         description:
-          'FIV, inseminación, preservación de óvulos y donación explicados paso a paso, con lo que el paciente puede esperar en cada etapa.',
+          'FIV (fecundación in vitro), inseminación artificial, preservación de óvulos, transferencia de embriones y ovodonación explicados paso a paso, con lo que el paciente puede esperar en cada etapa.',
         bullets: ['Rutas de tratamiento', 'Qué esperar en cada etapa', 'Glosario y preguntas frecuentes'],
       },
       {
         title: 'Equipo y confianza',
         description:
-          'Perfiles de médicos y embriólogos, laboratorio, certificaciones y, si los publicas, resultados presentados con el contexto que exigen las guías del sector.',
+          'Perfiles de especialistas en reproducción asistida y embriólogos, laboratorio, certificaciones y, si los publicas, resultados presentados con el contexto que exigen las guías del sector, como las de SART.',
         bullets: ['Perfiles del equipo médico', 'Laboratorio y certificaciones', 'Resultados con contexto'],
       },
       {
@@ -74,6 +74,16 @@ export const usFertilityClinics = defineSector({
         answer:
           'Sí. Somos un equipo bilingüe, así que el sitio puede atender en inglés y en español a pacientes hispanohablantes sin traducciones automáticas.',
       },
+      {
+        question: '¿El sitio ayuda a que nos encuentren en Google cuando buscan FIV en nuestra ciudad?',
+        answer:
+          'Sí. Cada tratamiento y cada ubicación tienen su propia página, con textos que responden lo que buscan los pacientes y datos estructurados para que Google y los buscadores con IA entiendan qué ofreces y dónde.',
+      },
+      {
+        question: '¿Pueden incluir información para parejas LGBTQ+ y para quienes buscan ser madres o padres solos?',
+        answer:
+          'Sí. Podemos dedicar una sección a cada camino hacia la familia, con el lenguaje y los tratamientos que tu clínica ofrece para cada caso.',
+      },
     ],
     aiSubject: 'mi clínica de fertilidad',
     remoteWho: 'clínicas de fertilidad',
@@ -90,7 +100,7 @@ export const usFertilityClinics = defineSector({
   en: {
     seoTitle: 'Fertility Clinic Website Design',
     seoDescription:
-      'Websites for US fertility clinics: treatments explained clearly, physicians, financing, and online consultations, with the tone the decision deserves.',
+      'Fertility and IVF clinic website design for US practices: treatments explained clearly, physicians, financing, and online consultations. Request a quote.',
     keywords:
       'fertility clinic website design, IVF clinic website, fertility center web design, reproductive medicine website, fertility marketing agency',
     subtitle: 'Web design for fertility clinics',
@@ -103,13 +113,13 @@ export const usFertilityClinics = defineSector({
       {
         title: 'Treatments without jargon',
         description:
-          'IVF, IUI, egg freezing, and donor programs explained step by step, with what patients can expect at each stage.',
+          'IVF, IUI, egg freezing, embryo transfer, and donor egg programs explained step by step, with what patients can expect at each stage.',
         bullets: ['Treatment paths', 'What to expect at each stage', 'Glossary and FAQs'],
       },
       {
         title: 'Care team and trust',
         description:
-          'Physician and embryologist profiles, lab, accreditations and, if you publish them, outcomes presented with the context industry guidelines require.',
+          'Reproductive endocrinologist and embryologist profiles, lab, accreditations and, if you publish them, outcomes presented with the context industry guidelines such as SART’s require.',
         bullets: ['Physician profiles', 'Lab and accreditations', 'Outcomes with context'],
       },
       {
@@ -147,6 +157,16 @@ export const usFertilityClinics = defineSector({
         question: 'Can you build a Spanish version?',
         answer:
           'Yes. We are a bilingual team, so the site can serve Spanish-speaking patients in their language without machine translation.',
+      },
+      {
+        question: 'Will the site help patients find us on Google when they search for IVF in our city?',
+        answer:
+          'Yes. Each treatment and each location gets its own page, with copy that answers what patients search for and structured data so Google and AI search engines understand what you offer and where.',
+      },
+      {
+        question: 'Can you include information for LGBTQ+ couples and single parents by choice?',
+        answer:
+          'Yes. We can give each path to parenthood its own section, with the language and treatments your clinic offers for each case.',
       },
     ],
     aiSubject: 'my fertility clinic',
