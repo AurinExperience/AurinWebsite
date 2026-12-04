@@ -26,7 +26,10 @@ export const onRequest = defineMiddleware(async (context, next) => {
     !context.url.pathname.startsWith('/api/') &&
     !response.headers.has('cache-control')
   ) {
-    response.headers.set('Cache-Control', 'public, max-age=0, s-maxage=86400, stale-while-revalidate=86400');
+    // Con ISR este s-maxage es el que manda (no el `expiration` de astro.config): con 1 día cada
+    // página vencía a diario y se reescribía (~30 Write Units c/u, ~5 mil al día, el límite de Hobby).
+    // 30 días: el contenido solo cambia con deploy, Payload (borra por etiqueta) o el cron de publishAt.
+    response.headers.set('Cache-Control', 'public, max-age=0, s-maxage=2592000, stale-while-revalidate=86400');
     await addCacheTag(CMS_CACHE_TAG); // fuera de Vercel no hace nada
   }
 

@@ -58,7 +58,7 @@ export const GET: APIRoute = async ({ request }) => {
 
   // La landing nueva no estaba en caché, pero el menú y los enlaces entre
   // landings de las demás páginas sí: se borran para que la enlacen ya y
-  // no hasta que venza su s-maxage (1 día, ver middleware.ts).
+  // no hasta que venza su s-maxage (30 días, ver middleware.ts).
   if (landings.length || sectors.length) await dangerouslyDeleteByTag(CMS_CACHE_TAG);
 
   const guides = GUIDES.filter((g) => g.updated === yesterday).flatMap((g) => [

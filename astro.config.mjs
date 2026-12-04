@@ -12,16 +12,16 @@ export default defineConfig({
    * casi cada visita o bot pagaba el SSR. Con ISR la página se genera una vez y
    * todas las regiones la leen de ahí. La etiqueta CMS_CACHE_TAG del middleware la
    * borra al guardar en Payload, y cada deploy empieza con caché nueva.
-   * Expira a los 7 días, no a 1: cada página pesa ~25 Write Units (8 KB c/u, por el
+   * Expira a los 30 días (era 7, pero el s-maxage de 1 día del middleware lo anulaba): cada página pesa ~25 Write Units (8 KB c/u, por el
    * CSS inline) y con ~650 URLs rastreadas a diario el ISR gastaba ~5 mil Write
    * Units al día, casi el límite de Hobby. El contenido solo cambia con deploy o
    * Payload; lo único que espera la expiración es lo programado con `publishAt`
-   * (enlaces entre landings y sitemap), que tarda hasta 7 días en aparecer.
+   * (enlaces entre landings y sitemap), y para eso el cron de /api/indexnow borra la caché el día que se publica.
    * Fuera: endpoints (/api, POST, formularios) y el preview del admin (borradores, no-store).
    */
   adapter: vercel({
     isr: {
-      expiration: 604800,
+      expiration: 2592000, // igual al s-maxage del middleware, que es el que Vercel aplica
       exclude: [/^\/(en\/)?(api|preview)(\/|$)/],
     },
   }),
