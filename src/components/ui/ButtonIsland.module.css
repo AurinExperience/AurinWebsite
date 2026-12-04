@@ -13,11 +13,12 @@
   text-decoration: none;
   opacity: 0;
   transform: translateY(20px);
-  height: 52px;
+  /* Alto y tamaño de texto ajustables por página (las landings los bajan); sin la variable, el de siempre */
+  height: var(--btn-height, 52px);
   max-width: 100%;
   min-width: 0;
   font-family: var(--font-family-display);
-  font-weight: 700;
+  font-weight: var(--font-weight-semibold); /* 700 se veía demasiado grueso */
 }
 
 .btn:global(.is-visible) {
@@ -49,6 +50,7 @@
 .btnText {
   padding: 0 16px;
   white-space: nowrap;
+  font-size: var(--btn-font-size); /* sin definir, hereda como siempre */
 }
 
 @media (max-width: 480px) {
@@ -64,7 +66,7 @@
 }
 
 .btnIcon {
-  width: 52px;
+  width: var(--btn-height, 52px);
   flex-shrink: 0;
 }
 

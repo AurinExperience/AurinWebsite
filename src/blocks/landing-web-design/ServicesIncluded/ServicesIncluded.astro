@@ -5,13 +5,21 @@
  */
 import type { LandingCopy } from '@/data/landings';
 import { getLangFromUrl, getLocalizedUrl } from '@/i18n';
+import MainButton from '@/components/ui/MainButton.astro';
+import ClipboardList from 'lucide-astro/ClipboardList';
+import MessageCircle from 'lucide-astro/MessageCircle';
+import Search from 'lucide-astro/Search';
+import FileDown from 'lucide-astro/FileDown';
+import Accent from '../Accent/Accent.astro';
 import styles from './ServicesIncluded.module.css';
 
 interface Props {
   services: LandingCopy['services'];
+  /** Texto del botón que lleva al formulario (el mismo del hero) */
+  cta?: string;
 }
 
-const { services } = Astro.props;
+const { services, cta } = Astro.props;
 const currentLang = getLangFromUrl(Astro.url);
 
 const moreLabel =
@@ -30,34 +38,85 @@ const anySector =
 const customTag = currentLang === 'es' ? 'A la medida' : 'Custom';
 const customTitle =
   currentLang === 'es' ? 'También desarrollamos a la medida' : 'We also build custom features';
+// Lo que trae todo sitio va arriba, en una lista que se lee de un vistazo (antes era la primera frase del recuadro
+// gris del final y nadie la veía). Junto, qué significa «A la medida».
+// Lo que trae todo sitio, dicho por lo que gana el cliente (no solo el nombre de la función)
+const includedTitle =
+  currentLang === 'es'
+    ? ['Ya viene en tu sitio,', 'sin costo extra']
+    : ['Already in your site,', 'at no extra cost'];
+const includedLead =
+  currentLang === 'es'
+    ? 'Lo que necesitas para que te contacten desde el primer día.'
+    : 'What you need for people to reach you from day one.';
+const included = (
+  currentLang === 'es'
+    ? [
+        ['Formularios que llegan a tu correo', 'Cada solicitud te llega con sus datos, lista para responder.'],
+        ['Botón de WhatsApp', 'Te escriben en un toque desde cualquier página, también en celular.'],
+        ['Listo para Google', 'Cada página organizada para que Google y los buscadores con IA entiendan qué ofreces.'],
+        ['Descargables en PDF', 'Catálogos, guías o precios que tus clientes se llevan.'],
+      ]
+    : [
+        ['Forms that reach your inbox', 'Every request arrives with its details, ready for a reply.'],
+        ['WhatsApp button', 'People message you in one tap from any page, on mobile too.'],
+        ['Ready for Google', 'Every page structured so Google and AI search engines understand what you offer.'],
+        ['PDF downloads', 'Brochures, guides, or price lists your clients take with them.'],
+      ]
+).map(([title, text], i) => ({ title, text, Icon: [ClipboardList, MessageCircle, Search, FileDown][i] }));
+const customLegend =
+  currentLang === 'es'
+    ? 'Un segundo idioma y funciones especiales como reservas, pagos o tienda en línea: se cotizan aparte, según tu proyecto.'
+    : 'A second language and special features such as booking, payments, or an online store are quoted separately, based on your project.';
 const customNote =
   currentLang === 'es'
-    ? 'Todo sitio incluye formularios, WhatsApp, versión en español e inglés y descargables en PDF. Además diseñamos y programamos funciones más personalizadas y complejas, como tiendas en línea, reservas, pagos, áreas privadas, paneles para editar tu sitio o integraciones con tus sistemas. Van marcadas como «A la medida» y su alcance y costo los platicamos contigo desde las primeras llamadas.'
-    : 'Every site includes forms, WhatsApp, English and Spanish versions, and PDF downloads. We also design and build more customized, complex features, such as online stores, booking, payments, private areas, panels to edit your site, or integrations with your systems. They are marked “Custom”, and we talk through their scope and cost with you from the first calls.';
+    ? 'Además de lo incluido, diseñamos y programamos funciones más personalizadas y complejas, como tiendas en línea, reservas, pagos, áreas privadas, paneles para editar tu sitio o integraciones con tus sistemas. Van marcadas como «A la medida» y su alcance y costo los platicamos contigo desde las primeras llamadas.'
+    : 'Beyond what is included, we also design and build more customized, complex features, such as online stores, booking, payments, private areas, panels to edit your site, or integrations with your systems. They are marked “Custom”, and we talk through their scope and cost with you from the first calls.';
 ---
 
 <section class={styles.section} id="servicios-web" aria-labelledby="servicios-web-heading">
   <div class={styles.inner}>
     <header class={styles.header}>
-      <h2 class={styles.heading} id="servicios-web-heading">{services.heading}</h2>
+      <h2 class={styles.heading} id="servicios-web-heading"><Accent text={services.heading} /></h2>
       <p class={styles.intro}>{services.intro} {anySector}</p>
     </header>
 
+    {!services.note && (
+      <div class={styles.included}>
+        <div class={styles.includedHead}>
+          <p class={styles.includedTitle}>{includedTitle[0]} <span>{includedTitle[1]}</span></p>
+          <p class={styles.includedLead}>{includedLead}</p>
+        </div>
+        <ul class={styles.includedList}>
+          {included.map(({ title, text, Icon }) => (
+            <li class={styles.includedItem}>
+              <span class={styles.includedIcon} aria-hidden="true"><Icon size={17} strokeWidth={2} /></span>
+              <span class={styles.includedName}>{title}</span>
+              <span class={styles.includedText}>{text}</span>
+            </li>
+          ))}
+        </ul>
+        <p class={styles.legend}><span class={styles.customTag}>{customTag}</span> {customLegend}</p>
+      </div>
+    )}
+
     <div class={styles.grid}>
-      {services.items.map((service, index) => (
+      {services.items.map((service) => (
         <article class={styles.card}>
-          <span class={styles.index} aria-hidden="true">
-            {String(index + 1).padStart(2, '0')}
-          </span>
           <h3 class={styles.cardTitle}>{service.title}</h3>
           <p class={styles.cardDescription}>{service.description}</p>
+          {/* Lo que va en el sitio con palomita; lo que se cotiza aparte con un "+" y su etiqueta */}
           <ul class={styles.bullets}>
             {service.bullets.map((bullet) => (
-              <li class={styles.bullet}>{bullet}</li>
+              <li class={styles.bullet}>
+                <svg class={styles.mark} viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" /><path d="M6 10.5l2.6 2.5L14 7.5" /></svg>
+                <span>{bullet}</span>
+              </li>
             ))}
             {service.custom?.map((bullet) => (
-              <li class={styles.bullet}>
-                {bullet} <span class={styles.customTag}>{customTag}</span>
+              <li class:list={[styles.bullet, styles.bulletCustom]}>
+                <svg class={styles.mark} viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9.25" /><path d="M10 6v8M6 10h8" /></svg>
+                <span>{bullet} <span class={styles.customTag}>{customTag}</span></span>
               </li>
             ))}
           </ul>
@@ -65,14 +124,19 @@ const customNote =
       ))}
     </div>
 
-    <aside class={styles.customNote}>
-      <p class={styles.customNoteTitle}>{services.note?.title ?? customTitle}</p>
-      <p class={styles.customNoteText}>{services.note?.text ?? customNote}</p>
-    </aside>
+    <div class={styles.footer}>
+      <aside class={styles.customNote}>
+        <p class={styles.customNoteTitle}>{services.note?.title ?? customTitle}</p>
+        <p class={styles.customNoteText}>{services.note?.text ?? customNote}</p>
+      </aside>
 
-    <a class={styles.moreLink} href={getLocalizedUrl('/services', currentLang)}>
-      {moreLabel}
-      <span aria-hidden="true">→</span>
-    </a>
+      <div class={styles.actions}>
+        {cta && <MainButton text={cta} href="#cotizar" />}
+        <a class={styles.moreLink} href={getLocalizedUrl('/services', currentLang)}>
+          {moreLabel}
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
   </div>
 </section>

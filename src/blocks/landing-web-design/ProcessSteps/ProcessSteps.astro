@@ -4,27 +4,32 @@
  * Renders numbered steps in a visual timeline layout.
  */
 import type { LandingCopy } from '@/data/landings';
+import SecondaryButton from '@/components/ui/SecondaryButton.astro';
+import Accent from '../Accent/Accent.astro';
 import styles from './ProcessSteps.module.css';
 
 interface Props {
   process: LandingCopy['process'];
+  /** Texto del botón que lleva al formulario (el mismo del hero) */
+  cta?: string;
 }
 
-const { process } = Astro.props;
+const { process, cta } = Astro.props;
 ---
 
 <section class={styles.section} id="proceso" aria-labelledby="proceso-heading">
   <div class={styles.inner}>
     <header class={styles.header}>
-      <h2 class={styles.heading} id="proceso-heading">{process.heading}</h2>
-      <p class={styles.subheading}>{process.description}</p>
+      <h2 class={styles.heading} id="proceso-heading"><Accent text={process.heading} /></h2>
+      <div class={styles.headerAside}>
+        <p class={styles.subheading}>{process.description}</p>
+        {cta && <div class={styles.cta}><SecondaryButton text={cta} href="#cotizar" /></div>}
+      </div>
     </header>
     <ol class={styles.timeline}>
       {process.steps.map((step, index) => (
         <li class={styles.step}>
-          <div class={styles.stepNumber} aria-hidden="true">
-            <span>{String(index + 1).padStart(2, '0')}</span>
-          </div>
+          <span class={styles.stepNumber} aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
           <div class={styles.stepContent}>
             <h3 class={styles.stepName}>{step.name}</h3>
             <p class={styles.stepText}>{step.text}</p>

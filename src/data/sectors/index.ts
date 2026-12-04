@@ -1,3 +1,4 @@
+import { SECTOR_PHOTOS } from './hero-photos';
 import type { Lang, LandingCopy, ProofProjectId } from '@/data/landings';
 import { isPublished } from '@/data/landings';
 import { medicos } from './medicos';
@@ -307,3 +308,27 @@ export const sectorSlugPairs: Record<string, { es: string; en: string }> = Objec
     ];
   })
 );
+
+
+// Foto del hero (public/img/hero, en gris con su luz en lima). Las fotos hechas a mano para aurin.consulting (con su efecto de luz propio) van en el sector que mejor retratan;
+// los demás sectores tienen la suya (SECTOR_PHOTOS). Ciudades: el faro.
+const HANDMADE: Record<string, HeroPhoto> = {
+  dentistas: 'ind-healthcare',
+  'ux-fintech': 'ind-fintech',
+  inmobiliarias: 'ind-real-estate',
+  manufactura: 'ind-energy',
+  'ux-saas': 'ind-software',
+  consultoras: 'ind-agencies',
+  productoras: 'ind-culture',
+  fundaciones: 'ind-nonprofits',
+  'ux-turismo': 'ind-tourism',
+};
+
+export type HeroPhoto =
+  | 'arch' | 'st-beacon' | 'ind-healthcare' | 'ind-fintech' | 'ind-real-estate' | 'ind-energy'
+  | 'ind-software' | 'ind-agencies' | 'ind-culture' | 'ind-nonprofits' | 'ind-tourism'
+  | keyof typeof SECTOR_PHOTOS;
+
+export function sectorPhoto(id: string): HeroPhoto {
+  return HANDMADE[id] ?? (id in SECTOR_PHOTOS ? (id as keyof typeof SECTOR_PHOTOS) : 'arch');
+}

@@ -1,0 +1,29 @@
+---
+/**
+ * Accent — Título como los de aurin.consulting: delgado y el final en seminegrita
+ * ("…, de la mano."). El texto no cambia (mismo H2 para Google); solo el final
+ * va en un <span>. El final es lo que sigue a ":" o las dos últimas palabras
+ * (tres si la penúltima es "de", "en"…: "clínicas de fertilidad").
+ * Color: lima en secciones negras; las blancas y la lima ponen --accent-color.
+ */
+import styles from './Accent.module.css';
+
+interface Props {
+  text: string;
+}
+
+const { text } = Astro.props;
+const CONNECTOR = /^(de|del|en|para|y|a|con|of|for|in|and|to|with)$/i;
+const colon = text.lastIndexOf(':');
+let split = colon > 0 ? colon + 1 : -1;
+if (split < 0) {
+  const words = text.trim().split(/\s+/);
+  const n = words.length > 3 && CONNECTOR.test(words.at(-2)!) ? 3 : 2;
+  split = words.length > n ? text.trim().length - words.slice(-n).join(' ').length : 0;
+}
+const lead = text.slice(0, split);
+const accent = text.slice(split).trimStart();
+const gap = lead && !lead.endsWith(' ') ? ' ' : '';
+---
+
+{lead}{gap}<span class={styles.accent}>{accent}</span>

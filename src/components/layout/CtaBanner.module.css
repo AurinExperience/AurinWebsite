@@ -5,7 +5,13 @@
   padding-block: 40px;
   padding-inline: 24px;
   background-color: var(--color-black-a, #0a0a0a);
+}
 
+.light {
+  background-color: var(--color-white);
+  margin-top: -1px; /* sin la rendija de 1px (el fondo negro del body) contra la sección blanca de arriba */
+  padding-top: 0;
+  padding-bottom: clamp(24px, 3vw, 40px); /* el parallax sube el banner ~50px: el aire real es mayor */
 }
 
 .ctaBannerWrapper {
@@ -16,13 +22,15 @@
 
 .ctaBannerContent {
   flex: 1;
-  padding: 72px 16px;
+  /* Texto a la izquierda y botón a la derecha, alineados al ancho del contenido de la página
+     (centrados dejaban un hueco amarillo enorme a cada lado) */
+  padding: 64px max(32px, calc(var(--section-padding-x) - 24px)); /* 24px: el margen del contenedor */
   background-color: var(--color-yellow, #d0df00);
   border-radius: 16px;
   display: flex;
-  justify-content: center;
+  justify-content: space-between;
   align-items: center;
-  gap: 88px;
+  gap: 48px;
   position: relative;
   overflow: hidden;
 }
@@ -34,8 +42,25 @@
   font-family: var(--font-body, 'Clarity City', sans-serif);
   font-size: 24px;
   font-weight: 400;
-  line-height: normal;
+  line-height: 1.4;
   text-align: left;
+  max-width: 680px;
+}
+
+/* Con pregunta en <strong>: la pregunta grande y la frase de apoyo debajo */
+.ctaBannerText p:has(strong) {
+  font-size: 18px;
+}
+
+.ctaBannerText strong {
+  display: block;
+  color: inherit;
+  margin-bottom: 8px;
+  font-family: var(--font-family-display);
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: var(--font-weight-semibold, 600);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
 }
 
 .ctaBannerText p {
@@ -89,13 +114,9 @@
 
   .ctaBannerContent {
     flex-direction: column;
+    align-items: flex-start;
     padding: 48px 24px;
     gap: 32px;
-    text-align: center;
-  }
-
-  .ctaBannerText {
-    text-align: center;
   }
 }
 
@@ -112,5 +133,27 @@
 
   .ctaBannerText {
     font-size: 20px;
+  }
+}
+/* Landings (variante clara). Al final para ganarle a los media queries de arriba, que le devolvían el
+   padding-top al contenedor en tablet y celular. El banner va al ancho del contenido, alineado con las
+   tarjetas y textos de las secciones (de orilla a orilla se salía de la retícula). */
+.light {
+  padding-top: 0;
+}
+
+.light .ctaBannerWrapper {
+  max-width: var(--maxWidth);
+  padding-inline: max(0px, calc(var(--section-padding-x) - 24px)); /* 24px: el margen del contenedor */
+  box-sizing: border-box;
+}
+
+.light .ctaBannerContent {
+  padding: var(--spacing-12);
+}
+
+@media (max-width: 768px) {
+  .light .ctaBannerContent {
+    padding: var(--spacing-10) var(--spacing-6);
   }
 }

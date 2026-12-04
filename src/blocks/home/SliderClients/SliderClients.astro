@@ -2,6 +2,12 @@
 import { getLangFromUrl } from "@/i18n";
 import styles from "./SliderClients.module.css";
 
+interface Props {
+  /** Landings: dentro del hero, más chico y con "Confían en nosotros" a la izquierda (como aurin.consulting) */
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
 
 const LOGOS = [
@@ -28,7 +34,9 @@ const LOGOS = [
 const ALL_LOGOS = [...LOGOS, ...LOGOS];
 ---
 
-<section class={styles.slider} aria-label={lang === 'es' ? "Clientes de Aurin" : "Aurin clients"}>
+<section class:list={[styles.slider, compact && styles.compact]} aria-label={lang === 'es' ? "Clientes de Aurin" : "Aurin clients"}>
+  {compact && <p class={styles.label}>{lang === 'es' ? 'Confían en nosotros' : 'Trusted by'}</p>}
+  <div class={styles.marquee}>
   <div class={styles.track}>
     {
       ALL_LOGOS.map((logo, i) => (
@@ -49,5 +57,6 @@ const ALL_LOGOS = [...LOGOS, ...LOGOS];
         </>
       ))
     }
+  </div>
   </div>
 </section>

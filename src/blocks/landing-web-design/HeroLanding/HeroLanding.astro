@@ -1,51 +1,118 @@
 ---
 /**
- * HeroLanding — Hero section for the web design landing page.
- * Single H1 with the geo-targeted keyword, supporting copy, dual CTA and a stats strip.
- * Reuses the site's ScrollReveal animation and Main/Secondary button components.
+ * HeroLanding — Hero de las landings por ciudad y por sector (mismo patrón que aurin.consulting).
+ * Texto a la izquierda: pastilla (desde 1998 + el subtítulo), un solo H1 con la palabra clave, la descripción y
+ * los dos botones, visibles sin hacer scroll. Foto a la derecha, en gris con su luz en lima, fundida con el negro.
+ * Los logos de clientes cierran el hero ("Confían en nosotros"); las cifras van junto al formulario.
+ *
+ * La luz se mueve con el shader de HeroState de aurin.consulting (copiado tal cual, abajo): arranca cuando la foto ya
+ * pintó, se pausa fuera de pantalla, un cuadro con reduced-motion y sin GPU real (Lighthouse) se queda la foto quieta.
  */
 import type { LandingCopy } from '@/data/landings';
+import type { HeroPhoto } from '@/data/sectors';
+import { SECTOR_PHOTOS } from '@/data/sectors/hero-photos';
+import { getLangFromUrl } from '@/i18n';
 import MainButton from '@/components/ui/MainButton.astro';
 import SecondaryButton from '@/components/ui/SecondaryButton.astro';
+import SliderClients from '@/blocks/home/SliderClients/SliderClients.astro';
 import styles from './HeroLanding.module.css';
 
 interface Props {
   hero: LandingCopy['hero'];
+  /** Ciudades: el faro (`st-beacon`); sectores: la suya (`sectorPhoto`). */
+  photo?: HeroPhoto;
 }
 
-const { hero } = Astro.props;
+// Medidas en la foto (fracciones desde arriba a la izquierda; si cambias una foto, vuelve a medirlas).
+// img = proporción (en px de una foto de 1920 de ancho: así miden los efectos; el recorte sale del object-position
+// del .module.css). Arco: lamp = la lámpara, beam = hacia dónde va el haz. Industrias: fx = cómo se mueve la luz (flow = corre
+// hacia la derecha, flame = llama, twinkle = destellos, sheen = un brillo suave cruza el metal cada 9 s, nursery = las estrellas proyectadas en el cuarto del bebé se encienden y apagan despacio y la lamparita respira, headlights = faros con halo que respiran apenas y un reflejo que recorre la carrocería cada 10 s, flight = el cielo gira despacio, cada estrella titila y el avión lleva sus luces (estrobos, beacon y luz de aterrizaje), breath = respira, card = chip que late + reflejo que cruza, headlamp = haz de la lámpara hasta el botón de la llamada, liberty = antorcha que titila + agua que se mueve, weld = arco que chisporrotea en el humo + humo que sube, code = la luz de detrás del monitor respira + el código de la pantalla se escribe letra por letra + una ola recorre el teclado, stage = neblina y polvo en el haz de un reflector, skyline = luz que recorre la corona de la torre + ventanas que se apagan y se prenden + baliza)
+const PHOTOS = {
+  arch: { img: [1920, 1280], lamp: [0.4355, 0.655], beam: [0.374, -0.655] },
+  // Tarjetas negras con chip (Kingsley Mkpandiok, Unsplash): el chip late y un reflejo cruza las tarjetas
+  'ind-fintech': { img: [1600, 2000], fx: 'card' },
+    // Cirujano con lámpara frontal (Unsplash), compuesto a lo ancho con negro a la izquierda: el haz de su lámpara
+  // (lamp, medida en la foto) cruza el hero hasta el botón "Agenda una llamada gratis"
+  'ind-healthcare': { img: [3200, 1800], fx: 'headlamp', lamp: [0.6775, 0.5383] },
+  // Graduados lanzando birretes al atardecer (Unsplash): el resplandor del sol detrás del grupo en lima
+    // Estatua de la Libertad de noche (Jose Marroquin, Unsplash): la antorcha (lamp) titila y el reflejo del agua se mueve
+  'ind-tourism': { img: [2000, 1241], fx: 'liberty', lamp: [0.6235, 0.1813] },
+  // Soldador en una tubería, a oscuras (Stavan Macwan, Unsplash): su humo en lima y, encima, humo que se mueve y sube
+  // desde el arco (lamp)
+  'ind-energy': { img: [2000, 1250], fx: 'weld', lamp: [0.375, 0.592] },
+  // Bailarina en el haz de un reflector con neblina (Hulki Okan Tabak, Unsplash): la neblina se mueve y el polvo brilla en
+  // el haz que baja del reflector (lamp, arriba a la derecha)
+  'ind-culture': { img: [2000, 1333], fx: 'stage', lamp: [0.97, 0.0] },
+  // Escritorio oscuro con el monitor lleno de código, taza y planta (Unsplash, 1fhzUGpPk5I): lo naranja de la foto en lima
+  'ind-software': { img: [1800, 1714], fx: 'breath' },
+  // Programador frente a dos monitores (Tai Bui, Unsplash, kpGj50PWAG0), a la derecha de un cuadro negro: la luz naranja de
+  // detrás del monitor en lima, la cabeza en silueta contra ella; el código de la pantalla se escribe y el teclado brilla
+  'ind-agencies': { img: [1800, 1500], fx: 'code' },
+  // Torres a la hora azul (Jerry Wei, Unsplash, Nz1zE8JEg2k), en espejo, sin el letrero ni los cables: la corona y las
+  // ventanas encendidas en lima. Una luz recorre la corona, algunas ventanas se apagan y se prenden, la baliza parpadea
+  // Estados (el mismo para todos, el motivo de marca): un faro bajo la Vía Láctea (Unsplash VsPsf4F5Pi0), sin sus haces
+  // fijos: el shader dibuja uno que gira, como el de la home
+  'st-beacon': { img: [1920, 1280], fx: 'beacon', lamp: [0.49875, 0.564] },
+  'ind-real-estate': { img: [1920, 1524], fx: 'skyline' },
+  'ind-nonprofits': { img: [1920, 1077], fx: 'flame' },
+} satisfies Record<Exclude<HeroPhoto, keyof typeof SECTOR_PHOTOS>, { img: number[]; lamp?: number[]; beam?: number[]; fx?: string }>;
+// Las de cada sector (una por sector) traen sus medidas y su efecto en SECTOR_PHOTOS
+const ALL: Record<HeroPhoto, { img: readonly number[]; fx?: string }> = { ...PHOTOS, ...SECTOR_PHOTOS };
+
+const { hero, photo = 'arch' } = Astro.props;
+const since = getLangFromUrl(Astro.url) === 'es' ? 'Desde 1998' : 'Since 1998';
 ---
 
-<section class={styles.hero} aria-labelledby="landing-hero-heading">
-  <div class={styles.gradientOrb} aria-hidden="true"></div>
-  <div class={styles.grid} aria-hidden="true"></div>
+{/* El acento del H1 va en Titillium 600: sin precarga llega tarde y el título salta al cambiar de fuente (CLS) */}
+<link rel="preload" href="/fonts/titillium-web-600-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<section class:list={[styles.hero, styles[photo], photo in SECTOR_PHOTOS && styles.framed]} aria-labelledby="landing-hero-heading" data-photo={JSON.stringify(ALL[photo])}>
+  <div class={styles.scene} aria-hidden="true">
+    <picture>
+      <source srcset={`/img/hero/${photo}-m.avif`} media="(max-width: 900px)" type="image/avif" />
+      <img class={styles.photo} src={`/img/hero/${photo}.avif`} alt="" fetchpriority="high" data-photo />
+    </picture>
+    <canvas class={styles.fx} aria-hidden="true"></canvas>
+  </div>
 
   <div class={styles.inner}>
-    <p class={styles.eyebrow}>
-      <span class={styles.dot} aria-hidden="true"></span>
-      {hero.subtitle}
-    </p>
+    <div class={styles.copy}>
+      <p class={styles.badge}>
+        <span class={styles.dot} aria-hidden="true"></span>
+        {since}
+        <span class={styles.sep} aria-hidden="true"></span>
+        {hero.subtitle}
+      </p>
 
-    <h1 class={styles.title} id="landing-hero-heading">
-      {hero.titleLead}{' '}
-      <span class={styles.titleAccent}>{hero.titleAccent}</span>
-    </h1>
+      <h1 class={styles.title} id="landing-hero-heading">
+        {hero.titleLead}{' '}
+        <span class={styles.titleAccent}>{hero.titleAccent}</span>
+      </h1>
 
-    <div class={styles.body}>
       <p class={styles.description}>{hero.description}</p>
-      <div class={styles.actions}>
+
+      <div class={styles.actions} data-hero-cta>
         <MainButton text={hero.cta} href="#cotizar" />
         <SecondaryButton text={hero.ctaSecondary} href="#proceso" />
       </div>
     </div>
 
-    <dl class={styles.stats}>
-      {hero.stats.map((stat) => (
-        <div class={styles.stat}>
-          <dt class={styles.statValue}>{stat.value}</dt>
-          <dd class={styles.statLabel}>{stat.label}</dd>
-        </div>
-      ))}
-    </dl>
+    <SliderClients compact />
   </div>
 </section>
+
+<script>
+  // La luz arranca con la primera interacción o 1 s después de cargar: antes, la foto ya trae su luz en lima.
+  // Así compilar el shader no compite con la carga (TBT) y su código ni se descarga hasta entonces.
+  const EVENTS = ['pointermove', 'scroll', 'touchstart', 'keydown'] as const;
+  let started = false;
+  function start() {
+    if (started) return;
+    started = true;
+    EVENTS.forEach((e) => removeEventListener(e, start));
+    import('./fx');
+  }
+  EVENTS.forEach((e) => addEventListener(e, start, { once: true, passive: true }));
+  if (document.readyState === 'complete') setTimeout(start, 1000);
+  else addEventListener('load', () => setTimeout(start, 1000), { once: true });
+</script>
+

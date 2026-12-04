@@ -34,7 +34,6 @@ import {
   NearbyLandings,
 } from "@/blocks/landing-web-design";
 import Layout from "@/layouts/Layout.astro";
-import SliderClients from "@/blocks/home/SliderClients/SliderClients.astro";
 import Header from "@/components/layout/Header.astro";
 import Footer from "@/components/layout/Footer.astro";
 import Office from "@/blocks/shared/Contact/Office.astro";
@@ -157,24 +156,35 @@ const breadcrumbSchema: BreadcrumbListStructuredData = {
   showMegaMenu={false}
   showWhatsApp={!(isUS && currentLang === "en")}
 >
-  <Header minimal />
+  <Header minimal cta={{ text: copy.hero.cta, href: "#cotizar" }} />
   <main id="main-content">
-    <HeroLanding hero={copy.hero} />
+    <HeroLanding hero={copy.hero} photo="st-beacon" />
     {/* Logos de clientes justo después del hero: confianza antes de leer la oferta */}
-    <SliderClients />
-    <ServicesIncluded services={copy.services} />
-    <ProcessSteps process={copy.process} />
+    <ServicesIncluded services={copy.services} cta={copy.hero.cta} />
     <SocialProof socialProof={copy.socialProof} proof={landing.proof} />
+    <ProcessSteps process={copy.process} cta={copy.hero.cta} />
     <FaqSection faq={copy.faq} links={guideLinksFor(landing.id, "landing", currentLang, !isUS)} />
     <LeadForm
       source={`landing-diseno-web-${landing.id}`}
       subject={`Landing ${copy.breadcrumb}`}
       phoneSample={landing.phoneSample}
+      stats={copy.hero.stats}
     />
     {/* Solo en la landing del estado donde está la oficina. */}
     {landing.region === SITE.address.addressRegion && <Office />}
     <NearbyLandings landing={landing} lang={currentLang} nearby={copy.nearby} />
-    <CtaBanner />
+    <CtaBanner href="#cotizar" light />
   </main>
   <Footer minimal hidePhone={isUS} />
 </Layout>
+
+<style>
+  /* Botones más compactos en las landings (como los de aurin.consulting): los de 52 px y texto de 20 px se veían
+     enormes junto a títulos y textos más chicos */
+  main {
+    --btn-height: 46px;
+    --btn-font-size: 16px;
+    /* El mismo aire arriba y abajo en todas las secciones (antes 54, 63 u 81 px según la sección) */
+    --section-padding-y: clamp(4rem, 8vh, 6rem);
+  }
+</style>

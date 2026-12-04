@@ -8,6 +8,7 @@ import { getLangFromUrl, translations, getLocalizedUrl } from '@/i18n';
 import PhoneInput from '@/components/ui/PhoneInput.astro';
 import EmailInput from '@/components/ui/EmailInput.astro';
 import FormDialog from '@/components/ui/FormDialog.astro';
+import Accent from '../Accent/Accent.astro';
 import styles from './LeadForm.module.css';
 
 interface Props {
@@ -19,9 +20,11 @@ interface Props {
   phoneSample: string;
   /** Textos propios de la página (landings por sector). Lo que no venga usa translations.ts. */
   copy?: { heading?: string; description?: string; messagePlaceholder?: string };
+  /** Las cifras del hero (+20 años…): junto al formulario dan confianza justo antes de cotizar */
+  stats?: { value: string; label: string }[];
 }
 
-const { source, subject, phoneSample, copy = {} } = Astro.props;
+const { source, subject, phoneSample, copy = {}, stats = [] } = Astro.props;
 
 const currentLang = getLangFromUrl(Astro.url);
 const t = translations[currentLang];
@@ -31,8 +34,18 @@ const leadForm = t.webDesignNL.leadForm;
 <section class={styles.section} id="cotizar" aria-labelledby="cotizar-heading">
   <div class={styles.inner}>
     <div class={styles.header}>
-      <h2 class={styles.heading} id="cotizar-heading">{copy.heading ?? t.webDesignNL.leadForm.heading}</h2>
+      <h2 class={styles.heading} id="cotizar-heading"><Accent text={copy.heading ?? t.webDesignNL.leadForm.heading} /></h2>
       <p class={styles.description}>{copy.description ?? t.webDesignNL.leadForm.description}</p>
+      {stats.length > 0 && (
+        <dl class={styles.stats}>
+          {stats.map((stat) => (
+            <div class={styles.stat}>
+              <dt class={styles.statValue}>{stat.value}</dt>
+              <dd class={styles.statLabel}>{stat.label}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
     </div>
     <form
       class={styles.form}
@@ -102,15 +115,15 @@ const leadForm = t.webDesignNL.leadForm;
 
       <div class={styles.field}>
         <label for="lead-project-type" class={styles.label}>
-          {t.webDesignNL.leadForm.labels.projectType} <span class={styles.required} aria-label="required">*</span>
+          {t.webDesignNL.leadForm.labels.projectType} {currentLang === 'es' ? '(opcional)' : '(optional)'}
         </label>
+        {/* Opcional: la landing ya dice de qué sector viene el lead; un campo obligatorio menos */}
         <select
           id="lead-project-type"
           name="projectType"
-          required
           class={styles.select}
         >
-          <option value="" disabled selected>{leadForm.placeholders.projectType}</option>
+          <option value="" selected>{leadForm.placeholders.projectType}</option>
           {t.webDesignNL.leadForm.projectTypes.map((type) => (
             <option value={type.value}>{type.label}</option>
           ))}
@@ -193,8 +206,9 @@ const leadForm = t.webDesignNL.leadForm;
             correo: data.email,
             telefono: data.phoneLada + ' ' + data.phone,
             contacto: data.contactPref,
-            servicio: data.projectType,
-            asunto: subject + ' - ' + form.elements.projectType.selectedOptions[0].text,
+            // /api/contact pide servicio: si no eligió tipo, va "Sin especificar"
+            servicio: data.projectType || 'Sin especificar',
+            asunto: data.projectType ? subject + ' - ' + form.elements.projectType.selectedOptions[0].text : subject,
             mensaje: messageBody,
             sumaA: sumaA,
             sumaB: sumaB,

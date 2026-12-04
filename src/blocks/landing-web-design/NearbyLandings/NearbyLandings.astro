@@ -14,6 +14,7 @@
  */
 import type { Lang, Landing, LandingCopy } from '@/data/landings';
 import { landingPath, landingPlace, siblingLandings } from '@/data/landings';
+import Accent from '../Accent/Accent.astro';
 import styles from './NearbyLandings.module.css';
 
 interface Props {
@@ -45,34 +46,34 @@ const here = all.findIndex((item) => item.href === Astro.url.pathname);
 const items = Array.from(
   { length: Math.min(RING, all.length - 1) },
   (_, k) => all[(here + 1 + k) % all.length],
-);
-// `links` solo llega desde las landings por sector; sin él son ciudades
-const showAll = links
-  ? lang === 'es' ? 'Ver más sectores' : 'See more industries'
-  : lang === 'es' ? 'Ver más ciudades' : 'See more cities';
+).map((item) => {
+  const m = item.label.match(/^(.*?\b(?:para|for|en|in))\s+(.+)$/);
+  return { ...item, prefix: m ? m[1] : '', name: m ? m[2] : item.label };
+});
 ---
 
 {items.length > 0 && (
 <section class={styles.section} aria-labelledby="nearby-heading">
   <div class={styles.inner}>
     <div class={styles.header}>
-      <h2 class={styles.heading} id="nearby-heading">{nearby.heading}</h2>
+      <h2 class={styles.heading} id="nearby-heading"><Accent text={nearby.heading} /></h2>
       <p class={styles.description}>{nearby.description}</p>
     </div>
-    {/* Cerrado por defecto: son decenas de enlaces y abiertos alargaban el final de
-        la landing. Siguen en el HTML, así que Google los rastrea igual. */}
-    <details class={styles.more}>
-      <summary class={styles.summary}>
-        {showAll}
-      </summary>
-      <ul class={styles.list}>
-        {items.map((item) => (
-          <li>
-            <a class={styles.link} href={item.href}>{item.label}</a>
-          </li>
-        ))}
-      </ul>
-    </details>
+    {/* Abiertos: son solo RING enlaces y cerrados la sección se veía vacía */}
+    <ul class={styles.list}>
+      {items.map((item) => (
+        <li>
+          <a class={styles.link} href={item.href}>
+            {/* El mismo texto del enlace, partido para leerlo: "Diseño web para" chico y el sector en grande */}
+            <span class={styles.linkText}>
+              {item.prefix && <span class={styles.linkPrefix}>{item.prefix}</span>}
+              <span class={styles.linkName}>{item.name}</span>
+            </span>
+            <span class={styles.arrow} aria-hidden="true">↗</span>
+          </a>
+        </li>
+      ))}
+    </ul>
   </div>
 </section>
 )}

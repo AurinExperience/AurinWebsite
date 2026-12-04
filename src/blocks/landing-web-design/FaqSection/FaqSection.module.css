@@ -1,6 +1,10 @@
 .section {
   width: 100%;
-  background-color: var(--color-black-a);
+  --accent-color: var(--color-black-a);
+  /* Sección blanca, como las de aurin.consulting: texto negro y el lima solo en detalles (líneas, etiquetas) */
+  --color-text: var(--color-black-a);
+  --color-text-muted: rgba(10, 10, 10, 0.6);
+  background-color: var(--color-white);
   position: relative;
   overflow: hidden;
 }
@@ -10,28 +14,33 @@
   width: 100%;
   max-width: var(--maxWidth);
   margin: 0 auto;
-  padding-block: clamp(5rem, 9vh, 9rem);
+  padding-block: var(--section-padding-y, clamp(4rem, 8vh, 6rem));
   padding-inline: var(--section-padding-x);
-  display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-  gap: clamp(var(--spacing-10), 6vw, var(--spacing-20));
-  align-items: start;
   position: relative;
   z-index: 2;
 }
 
+/* Encabezado en una fila: título a la izquierda; frase y enlaces a la derecha (como el proceso). Debajo, las
+   preguntas en dos columnas: antes la columna izquierda quedaba casi vacía junto a una lista muy larga */
 .aside {
-  position: sticky;
-  top: 140px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--spacing-4) clamp(var(--spacing-10), 6vw, var(--spacing-20));
+  align-items: center;
+  margin-bottom: var(--spacing-10);
+}
+
+.asideText {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-4);
+  align-items: flex-start;
+  gap: var(--spacing-2);
 }
 
 .heading {
   color: var(--color-text);
   font-family: var(--font-family-display);
-  font-size: clamp(30px, 3.2vw, 48px);
+  font-size: clamp(28px, 2.4vw, 36px);
   font-weight: var(--font-weight-light);
   line-height: 1.06;
   letter-spacing: -0.02em;
@@ -49,9 +58,7 @@
 }
 
 .contactLink {
-  align-self: flex-start;
-  margin-top: var(--spacing-2);
-  color: var(--color-yellow);
+  color: var(--color-black-a);
   font-family: var(--font-body);
   font-size: var(--font-size-base);
   font-weight: var(--font-weight-semibold);
@@ -61,11 +68,10 @@
 }
 
 .contactLink:hover {
-  border-bottom-color: var(--color-yellow);
+  border-bottom-color: var(--color-black-a);
 }
 
 .relatedLink {
-  align-self: flex-start;
   color: var(--color-text);
   font-family: var(--font-body);
   font-size: var(--font-size-sm);
@@ -75,29 +81,36 @@
 }
 
 .relatedLink:hover {
-  color: var(--color-yellow);
+  color: var(--color-black-a);
 }
 
 .list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(var(--spacing-8), 4vw, var(--spacing-12));
+  align-items: start;
+}
+
+.column {
   display: flex;
   flex-direction: column;
 }
 
 .item {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  border-bottom: 1px solid rgba(10, 10, 10, 0.14);
   transition: border-color var(--transition-smooth);
 }
 
 .item:first-child {
-  border-top: 1px solid rgba(255, 255, 255, 0.09);
+  border-top: 1px solid rgba(10, 10, 10, 0.14);
 }
 
 .question {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--spacing-6);
-  padding-block: var(--spacing-6);
+  gap: var(--spacing-4);
+  padding-block: var(--spacing-5);
   cursor: pointer;
   list-style: none;
 }
@@ -113,7 +126,7 @@
 .questionText {
   color: var(--color-text);
   font-family: var(--font-family-display);
-  font-size: clamp(17px, 1.4vw, 22px);
+  font-size: clamp(16px, 1.2vw, 18px);
   font-weight: var(--font-weight-regular);
   line-height: var(--line-height-tight);
   margin: 0;
@@ -122,11 +135,15 @@
 
 .question:hover .questionText,
 .item[open] .questionText {
-  color: var(--color-yellow);
+  color: var(--color-black-a);
+  text-decoration: underline;
+  text-decoration-color: var(--color-yellow);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
 }
 
 .chevron {
-  color: var(--color-yellow);
+  color: var(--color-black-a);
   flex-shrink: 0;
   transition: transform var(--transition-smooth);
 }
@@ -136,28 +153,33 @@
 }
 
 .answer {
-  padding-bottom: var(--spacing-6);
-  padding-inline-end: var(--spacing-10);
+  padding-bottom: var(--spacing-5);
+  padding-inline-end: var(--spacing-8);
 }
 
 .answerText {
   color: var(--color-text);
   font-family: var(--font-body);
-  font-size: var(--font-size-base);
+  color: rgba(10, 10, 10, 0.72);
+  font-size: var(--font-size-sm);
   font-weight: var(--font-weight-regular);
-  line-height: var(--line-height-relaxed);
+  line-height: 1.65;
   margin: 0;
   max-width: 68ch;
 }
 
 @media (max-width: 992px) {
-  .inner {
+  .aside {
     grid-template-columns: 1fr;
-    gap: var(--spacing-10);
   }
 
-  .aside {
-    position: static;
+  .list {
+    grid-template-columns: 1fr;
+  }
+
+  /* En una columna la segunda lista sigue a la primera sin doble línea */
+  .column + .column .item:first-child {
+    border-top: 0;
   }
 }
 

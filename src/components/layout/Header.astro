@@ -1,6 +1,7 @@
 ---
 import { translations } from '@/i18n';
 import styles from "./Header.module.css";
+import MainButton from "@/components/ui/MainButton.astro";
 import Menu from "lucide-astro/Menu";
 import Globe from "lucide-astro/Globe";
 import {
@@ -15,9 +16,11 @@ interface Props {
   minimal?: boolean;
   /** Cuando el slug difiere entre ES/EN (p. ej. proyectos del CMS). */
   languageAlternateHref?: string;
+  /** Botón de acción junto al idioma (landings: lleva al formulario), como "Agendar llamada" en aurin.consulting */
+  cta?: { text: string; href: string };
 }
 
-const { class: className, minimal = false, languageAlternateHref } = Astro.props;
+const { class: className, minimal = false, languageAlternateHref, cta } = Astro.props;
 
 // Detect current language
 const currentLang = getLangFromUrl(Astro.url);
@@ -42,16 +45,17 @@ const alternateUrl =
     >
       <img
         class={styles["header-logo"]}
-        src="/logos/aurin-tiny-white.svg"
+        src="/img/aurin.svg"
         alt="Aurin Logo"
-        width="110"
-        height="40"
+        width="100"
+        height="30"
         fetchpriority="high"
       />
     </a>
 
     <!-- Actions Section -->
     <div class={styles["actions-section"]}>
+      {cta && <MainButton text={cta.text} href={cta.href} class={styles["cta-button"]} />}
       <!-- Language Toggle Button -->
       <a
         href={alternateUrl}

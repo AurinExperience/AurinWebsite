@@ -6,6 +6,15 @@ import CtaVector from './CtaVector.astro';
 import styles from './CtaBanner.module.css';
 import { Tilt } from '@/components/animation/Tilt';
 
+interface Props {
+  /** A dónde lleva el botón; en las landings, al formulario de la misma página */
+  href?: string;
+  /** Fondo blanco: en las landings va después de la sección blanca de otros sectores y el negro quedaba como marco suelto */
+  light?: boolean;
+}
+
+const { href = '/contact', light = false } = Astro.props;
+
 // Detect current language and page context
 const currentLang = getLangFromUrl(Astro.url);
 const t = translations[currentLang];
@@ -26,7 +35,7 @@ if (pathname.includes('/about') || pathname.includes('/us')) {
 const ctaBannerContent = (t.ctaBanner as any)[pageContext] || (t.ctaBanner as any).home;
 ---
 
-<section class={styles.ctaBannerContainer}>
+<section class:list={[styles.ctaBannerContainer, light && styles.light]}>
   <!-- client:media en vez de client:visible: el tilt sigue al cursor, así que en
        táctil no hace nada. Con esto el runtime de React + framer-motion (~108 KB)
        deja de descargarse en móvil. -->
@@ -45,7 +54,7 @@ const ctaBannerContent = (t.ctaBanner as any)[pageContext] || (t.ctaBanner as an
           <p set:html={ctaBannerContent.text}></p>
         </div>
         <div class={styles.buttonWrapper}>
-          <SecondaryButton text={ctaBannerContent.buttonText} href="/contact" />
+          <SecondaryButton text={ctaBannerContent.buttonText} href={href} />
         </div>
       </div>
     </div>

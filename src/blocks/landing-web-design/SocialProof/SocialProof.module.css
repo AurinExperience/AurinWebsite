@@ -1,7 +1,12 @@
 .section {
   width: 100%;
-  padding-bottom: clamp(4rem, 7vh, 7rem);
-  background-color: var(--color-black-b);
+  /* Fondo oscuro (alterna con las secciones blancas) y tarjetas blancas encima: ni todo negro ni todo blanco.
+     El lima casi no aparece aquí: lo usa la franja del proceso que sigue */
+  --accent-color: var(--color-white);
+  --color-text-muted: rgba(255, 255, 255, 0.6);
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 0%, rgba(255, 255, 255, 0.06), transparent 70%),
+    var(--color-black-b);
   position: relative;
   overflow: hidden;
 }
@@ -11,37 +16,37 @@
   width: 100%;
   max-width: var(--maxWidth);
   margin: 0 auto;
-  padding-block: clamp(5rem, 9vh, 9rem) 0;
+  padding-block: var(--section-padding-y, clamp(4rem, 8vh, 6rem));
   padding-inline: var(--section-padding-x);
   position: relative;
   z-index: 2;
 }
 
 .header {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: var(--spacing-8);
-  margin-bottom: 0;
+  /* Título a la izquierda y descripción a la derecha, como los encabezados de aurin.consulting */
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-8) clamp(var(--spacing-10), 6vw, var(--spacing-20));
+  align-items: start;
   padding-bottom: var(--spacing-8);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .heading {
   color: var(--color-text);
   font-family: var(--font-family-display);
-  font-size: clamp(30px, 3.6vw, 56px);
+  font-size: clamp(28px, 2.4vw, 36px);
   font-weight: var(--font-weight-light);
   line-height: 1.05;
   letter-spacing: -0.02em;
-  margin: 0 0 var(--spacing-3) 0;
+  margin: 0;
   text-wrap: balance;
 }
 
 .description {
-  color: var(--color-text);
+  color: var(--color-text-muted);
   font-family: var(--font-body);
-  font-size: var(--font-size-lg);
+  font-size: var(--font-size-base);
   font-weight: var(--font-weight-light);
   line-height: var(--line-height-base);
   margin: 0;
@@ -52,7 +57,7 @@
   align-items: center;
   gap: var(--spacing-3);
   flex-shrink: 0;
-  color: var(--color-yellow);
+  color: var(--color-white);
   font-family: var(--font-body);
   font-size: var(--font-size-base);
   font-weight: var(--font-weight-semibold);
@@ -66,110 +71,10 @@
   gap: var(--spacing-4);
 }
 
-/* Slider del portafolio: se desliza con el dedo o el trackpad; los puntos dicen
-   en qué parte vas y llevan a cada página. */
-.slider {
-  margin-top: var(--spacing-8);
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-6);
-}
-
-.dots {
-  display: flex;
-  justify-content: center;
-}
-
-.dots:empty {
-  display: none;
-}
-
-/* El botón da el área táctil; el punto visible es el ::after */
-.dot {
-  padding: var(--spacing-2);
-  border: 0;
-  background: none;
-  cursor: pointer;
-}
-
-.dot::after {
-  content: '';
-  display: block;
-  width: var(--spacing-2);
-  height: var(--spacing-2);
-  border-radius: var(--spacing-2);
-  background: rgba(255, 255, 255, 0.25);
-  transition: width var(--transition-fast), background-color var(--transition-fast);
-}
-
-.dot:hover::after {
-  background: rgba(255, 255, 255, 0.5);
-}
-
-.dot[aria-current='true']::after {
-  width: var(--spacing-6);
-  background: var(--color-yellow);
-}
-
-.portfolio > div {
-  --_gap: var(--spacing-8);
-
-  display: flex;
-  gap: var(--_gap);
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  overscroll-behavior-x: contain;
-  padding-bottom: var(--spacing-4);
-  scrollbar-width: none;
-}
-
-@media (hover: hover) {
-  .portfolio > div {
-    cursor: grab;
-  }
-}
-
-.portfolio > div[data-dragging] {
-  scroll-snap-type: none;
-  cursor: grabbing;
-  user-select: none;
-}
-
-.portfolio > div::-webkit-scrollbar {
-  display: none;
-}
-
-.portfolio > div > * {
-  flex: 0 0 calc((100% - 3 * var(--_gap)) / 4);
-  scroll-snap-align: start;
-  /* Sin la entrada animada de la card: la que asoma a la derecha no llega al
-     umbral del observer y se quedaba invisible, escondiendo que se desliza. */
-  opacity: 1;
-  transform: none;
-}
-
-@media (max-width: 1024px) {
-  .portfolio > div {
-    --_gap: var(--spacing-5);
-  }
-
-  .portfolio > div > * {
-    flex-basis: calc((100% - var(--_gap)) / 2.2);
-  }
-}
-
 @media (max-width: 768px) {
-  .portfolio > div > * {
-    flex-basis: 85%;
-    min-width: 260px;
-  }
-}
-
-@media (max-width: 992px) {
   .header {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--spacing-5);
+    grid-template-columns: 1fr;
+    gap: var(--spacing-4);
   }
 }
 
@@ -183,7 +88,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--spacing-3);
-  color: var(--color-yellow);
+  color: var(--color-white);
   font-family: var(--font-body);
   font-size: var(--font-size-base);
   font-weight: var(--font-weight-semibold);
@@ -214,7 +119,7 @@
   margin: 0;
 }
 
-/* Etiquetas en línea: sirven de señal para buscadores sin robarle peso al slider */
+/* Etiquetas en línea: sirven de señal para buscadores sin robarle peso a la lista de casos */
 .sectorsList {
   list-style: none;
   margin: 0;
@@ -226,9 +131,10 @@
 
 .sector {
   padding: var(--spacing-2) var(--spacing-3);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: var(--radius-md);
-  color: var(--color-text-muted);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.8);
   font-family: var(--font-body);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-regular);
@@ -240,4 +146,84 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--spacing-6) var(--spacing-10);
+}
+
+/* Casos en tarjetas: 3 por fila, compactas (como lista ocupaban casi una pantalla y media) */
+.projects {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--spacing-4);
+  margin: var(--spacing-8) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.projects > li {
+  display: flex;
+}
+
+.project {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--spacing-5);
+  padding: var(--spacing-6);
+  border: 1px solid transparent;
+  border-radius: calc(var(--radius-md) * 2);
+  background: var(--color-white);
+  color: var(--color-black-a);
+  text-decoration: none;
+  transition: border-color var(--transition-smooth), transform var(--transition-smooth), box-shadow var(--transition-smooth);
+}
+
+.projectInfo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+  min-width: 0;
+}
+
+.projectTitle {
+  margin: 0;
+  font-family: var(--font-family-display);
+  font-size: clamp(22px, 1.8vw, 26px);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.15;
+}
+
+.projectMeta {
+  color: rgba(10, 10, 10, 0.6);
+  font-family: var(--font-body);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-base);
+}
+
+.projectCta {
+  align-self: flex-start;
+  color: var(--color-black-a);
+  border-bottom: 2px solid transparent;
+  transition: border-color var(--transition-smooth);
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+}
+
+.project:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 24px 48px -20px rgba(0, 0, 0, 0.6);
+}
+
+/* El único toque lima: el subrayado de "Ver caso" al pasar el mouse */
+.project:hover .projectCta {
+  border-bottom-color: var(--color-yellow);
+}
+
+@media (max-width: 992px) {
+  .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 600px) {
+  .projects { grid-template-columns: 1fr; gap: var(--spacing-3); }
+  .project { padding: var(--spacing-5); }
 }
